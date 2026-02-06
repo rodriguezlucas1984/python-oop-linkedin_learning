@@ -18,7 +18,7 @@ class Book:
     # Called when an attribute is retrieved. Be aware that you can't
     # directly access the attr name otherwise a recursive loop is created
     def __getattribute__(self, name):
-        if (name == "price"):
+        if name == "price":
             p = super().__getattribute__("price")
             d = super().__getattribute__("_discount")
             return p - (p * d)
@@ -27,7 +27,7 @@ class Book:
     # __setattr__ called when an attribute value is set. Don't set the attr
     # directly here otherwise a recursive loop causes a crash
     def __setattr__(self, name, value):
-        if (name == "price"):
+        if name == "price":
             if type(value) is not float:
                 raise ValueError("The 'price' attribute must be a float")
         return super().__setattr__(name, value)
@@ -38,15 +38,20 @@ class Book:
         return name + " is not here!"
 
 
-b1 = Book("War and Peace", "Leo Tolstoy", 39.95)
-b2 = Book("The Catcher in the Rye", "JD Salinger", 29.95)
+def main():
+    b1 = Book("War and Peace", "Leo Tolstoy", 39.95)
+    b2 = Book("The Catcher in the Rye", "JD Salinger", 29.95)
 
-# Try setting and accessing the price
-b1.price = 38.95
-print(b1)
+    # Try setting and accessing the price
+    b1.price = 38.95
+    print(b1)
 
-b2.price = float(40)  # using an int will raise an exception
-print(b2)
+    b2.price = float(40)  # using an int will raise an exception
+    print(b2)
 
-# If an attribute doesn't exist, __getattr__ will be called
-print(b1.randomprop)
+    # If an attribute doesn't exist, __getattr__ will be called
+    print(b1.randomprop)
+
+
+if __name__ == "__main__":
+    main()

@@ -17,16 +17,27 @@ class Book:
     # The __str__ function is used to return a developer-friendly string
     # representation of the object
     def __repr__(self):
-        return f"title={self.title},author={self.author},price={self.price}"
+        # return f"title={self.title},author={self.author},price={self.price}"
+        return ",".join(
+            [
+                f"{key}={f"'{value}'" if type(value) is str  else value }"
+                for key, value in self.__dict__.items()
+            ]
+        )
 
 
-b1 = Book("War and Peace", "Leo Tolstoy", 39.95)
-b2 = Book("The Catcher in the Rye", "JD Salinger", 29.95)
+def main():
+    b1 = Book("War and Peace", "Leo Tolstoy", 39.95)
+    b2 = Book("The Catcher in the Rye", "JD Salinger", 29.95)
 
-# print each object
-print(b1)
-print(b2)
+    # print each object
+    print(b1)
+    print(b2)
 
-# use str() and repr()
-print(str(b1))
-print(repr(b2))
+    # use str() and repr()
+    print(str(b1))
+    print(repr(b2))
+
+
+if __name__ == "__main__":
+    main()
